@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.coverage
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# PyCharm 工程配置（含本机路径，不建议提交）
+.idea/
+
+# 调试/临时备份
+backup_before_rename/
+
+# 本地敏感配置（如有）
+.env
+*.local
