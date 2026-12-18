@@ -19,13 +19,15 @@
 import pytest
 
 # 按用户指定顺序；pytest 的 parametrize 默认按列表顺序执行，不启用 xdist 即严格串行
+# 脚本统一位于 ethercat_test_CDHD2S_AC08/ 子目录；conftest 用 ROOT / script_name 定位
+_SCRIPT_DIR = "ethercat_test_CDHD2S_AC08/"
 MODES = [
-    ("test-CSV.py", "CSV"),
-    ("test-CST.py", "CST"),
-    ("CSP.py", "CSP"),
-    ("PP.py", "PP"),
-    ("PV.py", "PV"),
-    ("PT.py", "PT"),
+    (_SCRIPT_DIR + "test-CSV.py", "CSV"),
+    (_SCRIPT_DIR + "test-CST.py", "CST"),
+    (_SCRIPT_DIR + "test-CSP.py", "CSP"),
+    (_SCRIPT_DIR + "test-PP.py", "PP"),
+    (_SCRIPT_DIR + "test-PV.py", "PV"),
+    (_SCRIPT_DIR + "test-PT.py", "PT"),
 ]
 
 

@@ -127,7 +127,11 @@ class ModeSimulator:
             if mode in (3, 9):  # PV / CSV
                 st["vel"] = _towards(st["vel"], vel_target, int(VEL_RAMP * dt))
             if mode in (1, 8):  # PP / CSP
+                old_pos = st["pos"]
                 st["pos"] = _towards(st["pos"], pos_target, int(POS_SPEED * dt))
+                # 位置模式速度反馈 = 位置实际变化率；到位后位置不变，速度自然归零
+                # （必需：否则 CSP 的速度归零判据会读到上一次速度测试的残留值）
+                st["vel"] = int((st["pos"] - old_pos) / dt) if dt > 0 else 0
             if mode in (4, 10):  # PT / CST
                 st["tor"] = _towards(st["tor"], tor_target, int(TOR_RAMP * dt))
 
